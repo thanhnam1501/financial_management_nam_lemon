@@ -307,6 +307,7 @@ function openMenu(){
   $("panel").innerHTML=`<h2>Tùy chọn</h2>
   <button class="mi" id="m1">📥 Nhập dữ liệu từ PC / khôi phục sao lưu</button>
   <button class="mi" id="m2">📤 Sao lưu ra file</button>
+  <button class="mi" id="m5">🧪 Xóa các giao dịch thử (ghi chú bắt đầu bằng [test])</button>
   <button class="mi" id="m3" style="color:var(--r)">🗑️ Xóa toàn bộ dữ liệu</button>
   <button class="mi" id="m4" style="border:0">Đóng</button>`;
   $("m1").onclick=()=>{close();$("file").click()};
@@ -314,6 +315,10 @@ function openMenu(){
     const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
     a.href=URL.createObjectURL(b);a.download="vichanh-"+today()+".json";a.click();close()};
   $("m3").onclick=()=>{if(confirm("Xóa TOÀN BỘ giao dịch và ví trên máy này?")){S={tx:[],cats:clone(DEF),wallets:DEFW(),last:"w_cash"};save();wf="";close();render()}};
+  $("m5").onclick=()=>{
+    const n=S.tx.filter(t=>/^\[test\]/i.test(t.noi_dung||"")).length;
+    if(!n){close();return toast("Không có giao dịch thử")}
+    if(confirm("Xóa "+n+" giao dịch thử? Giao dịch thật không bị ảnh hưởng.")){S.tx=S.tx.filter(t=>!/^\[test\]/i.test(t.noi_dung||""));save();close();render();toast("Đã xóa "+n+" giao dịch thử")}};
   $("m4").onclick=close;$("sheet").classList.add("show");
 }
 function findCat(loai,name){
