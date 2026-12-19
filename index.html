@@ -29,8 +29,8 @@ main{flex:1;overflow-y:auto;padding:12px 12px 110px;-webkit-overflow-scrolling:t
 .sum div small{display:block;color:var(--mu);font-size:12px}
 .sum div b{font-size:17px}
 .sum .full{grid-column:1/3;border-top:1px solid var(--ln);padding-top:8px;display:flex;justify-content:space-between;align-items:center}
-.in{color:var(--g)}.out{color:var(--r)}
-.day{padding:0}
+.in{color:var(--g)}.out{color:var(--r)}.mu{color:var(--mu)}
+.day{padding:0;overflow:hidden}
 .dh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln)}
 .dh .n{font-size:28px;font-weight:700;line-height:1}
 .dh .w{font-size:12px;color:var(--mu);flex:1}.dh .w b{display:block;color:var(--tx);font-size:13px}
@@ -39,17 +39,19 @@ main{flex:1;overflow-y:auto;padding:12px 12px 110px;-webkit-overflow-scrolling:t
 .row:last-child{border-bottom:0}
 .em{width:38px;height:38px;border-radius:50%;background:#eaf7f0;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .row .m{flex:1;min-width:0}.row .m b{display:block;font-size:14px}.row .m span{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.row .a{font-weight:600;font-size:14px}
+.row .a{font-weight:600;font-size:14px;white-space:nowrap}
 .empty{text-align:center;color:var(--mu);padding:50px 20px;line-height:1.6}
 nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom);height:calc(62px + env(safe-area-inset-bottom))}
 nav button{flex:1;background:none;border:0;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button span{font-size:21px}
 nav button.on{color:var(--g);font-weight:600}
-nav .plus{flex:none;width:62px}
+nav .plus{flex:none;width:70px}
 nav .plus i{width:54px;height:54px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-size:32px;display:flex;align-items:center;justify-content:center;margin-top:-26px;box-shadow:0 4px 12px rgba(43,182,115,.5)}
 .seg{display:flex;background:#e8ecea;border-radius:10px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font-size:14px;color:var(--mu)}
+.seg button{flex:1;border:0;background:none;padding:8px 2px;border-radius:8px;font-size:13px;color:var(--mu)}
 .seg button.on{background:#fff;color:var(--tx);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.wf{margin-bottom:10px}
+.wf select{width:100%;border:1px solid var(--ln);background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;color:var(--tx)}
 .donut{width:170px;height:170px;border-radius:50%;margin:6px auto 14px;position:relative}
 .donut:after{content:"";position:absolute;inset:34px;background:#fff;border-radius:50%}
 .donut div{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mu)}
@@ -61,22 +63,25 @@ nav .plus i{width:54px;height:54px;border-radius:50%;background:var(--g);color:#
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mu)}
 .bars i{display:block;width:100%;max-width:34px;background:var(--g);border-radius:5px 5px 0 0;min-height:2px}
 .bars .cur i{background:var(--gd)}
+.addw{width:100%;border:1.5px dashed #b9c6c0;background:none;border-radius:14px;padding:14px;font-size:14px;color:var(--gd);font-weight:600}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .sheet.show{display:flex}
 .panel{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
 .panel h2{margin:0 0 12px;font-size:17px;text-align:center}
-.amt{width:100%;font-size:30px;font-weight:700;border:0;border-bottom:2px solid var(--g);padding:6px 0;outline:0;text-align:right;color:var(--g)}
+.amt{width:100%;font-size:30px;font-weight:700;border:0;border-bottom:2px solid var(--g);padding:6px 0;outline:0;text-align:right;color:var(--g);background:none}
 .amt.o{color:var(--r);border-color:var(--r)}
+.amt.n{color:#4c8df6;border-color:#4c8df6}
 .fld{display:flex;gap:8px;margin:12px 0}
-.fld input{flex:1;border:1px solid var(--ln);border-radius:10px;padding:11px;font-size:15px;min-width:0;background:#fff}
+.fld input,.fld select,.fl select,.fl input{flex:1;border:1px solid var(--ln);border-radius:10px;padding:11px;font-size:15px;min-width:0;background:#fff;width:100%;color:var(--tx)}
+.fl{flex:1;min-width:0}.fl small{display:block;color:var(--mu);font-size:11px;margin:0 0 3px 2px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
 .cats button{border:1px solid var(--ln);background:#fff;border-radius:12px;padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--tx)}
 .cats button span{font-size:22px}
 .cats button.on{border-color:var(--g);background:#eaf7f0;font-weight:600}
-.btns{display:flex;gap:10px}
+.btns{display:flex;gap:10px;margin-top:6px}
 .btns button{flex:1;border:0;padding:13px;border-radius:12px;font-size:15px;font-weight:600}
 .pri{background:var(--g);color:#fff}.dan{background:#fdecec;color:var(--r)}.sec{background:#eef1f0;color:var(--tx)}
-.mi{display:block;width:100%;text-align:left;border:0;background:#fff;padding:14px 4px;font-size:15px;border-bottom:1px solid var(--ln)}
+.mi{display:block;width:100%;text-align:left;border:0;background:#fff;padding:14px 4px;font-size:15px;border-bottom:1px solid var(--ln);color:var(--tx)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:.95}
 </style>
@@ -85,11 +90,12 @@ nav .plus i{width:54px;height:54px;border-radius:50%;background:var(--g);color:#
 <div id="app">
   <header>
     <div class="top"><button class="ib" style="visibility:hidden">·</button><h1>Ví Chanh</h1><button class="ib" id="menuBtn">⋯</button></div>
-    <div class="month"><button id="prev">‹</button><b id="mlabel"></b><button id="next">›</button></div>
+    <div class="month" id="monthbar"><button id="prev">‹</button><b id="mlabel"></b><button id="next">›</button></div>
   </header>
   <main id="main"></main>
   <nav>
     <button id="tList" class="on"><span>📒</span>Giao dịch</button>
+    <button id="tWal"><span>👛</span>Ví</button>
     <button class="plus" id="addBtn"><i>＋</i></button>
     <button id="tRep"><span>📊</span>Báo cáo</button>
   </nav>
@@ -101,45 +107,92 @@ nav .plus i{width:54px;height:54px;border-radius:50%;background:var(--g);color:#
 const DEF={
  chi:[["Ăn uống","🍜"],["Di chuyển","🛵"],["Mua sắm","🛍️"],["Hóa đơn","🧾"],["Giải trí","🎮"],["Sức khỏe","💊"],["Giáo dục","📚"],["Nhà cửa","🏠"]],
  thu:[["Lương","💰"],["Thưởng","🎁"],["Thu nhập khác","💵"]]};
+/* loại ví: [tên, 1 = khoản nợ] */
+const T={tk:["Tài khoản & tiền mặt",0],the:["Thẻ tín dụng",1],ts:["Tài sản (BĐS, vàng…)",0],cho:["Cho vay (người khác nợ tôi)",0],vay:["Khoản vay (tôi nợ)",1]};
+const ORDER=["tk","the","ts","cho","vay"];
+const TICON={tk:"🏦",the:"💳",ts:"🏠",cho:"🤝",vay:"🧾"};
+const DEFW=()=>[["w_cash","Tiền mặt","💵","tk"],["w_vpb","VPBank","🏦","tk"],["w_bidv","BIDV","🏦","tk"],["w_tpb","TPBank","🏦","tk"],["w_hsbc","Thẻ HSBC","💳","the"],["w_vpbc","Thẻ VPBank","💳","the"],["w_bds","Bất động sản","🏠","ts"],["w_gold","Vàng","🥇","ts"],["w_cho","Cho vay","🤝","cho"],["w_vay","Khoản vay","🧾","vay"]].map(a=>({id:a[0],name:a[1],icon:a[2],type:a[3],init:0,alias:[]}));
 const COL=["#2bb673","#4c8df6","#f5a524","#e5484d","#9b6bf2","#17b6c4","#ef6fa5","#8a9a5b","#f07f3c","#6b7b8c"];
 const K="vichanh.v1";
-let S=load();let view="list",mon=new Date().toISOString().slice(0,7),repType="chi";
-function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.tx)return s}catch(e){}return{tx:[],cats:JSON.parse(JSON.stringify(DEF))}}
-function save(){localStorage.setItem(K,JSON.stringify(S))}
 const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
 const fmt=n=>Math.round(n).toLocaleString("vi-VN");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().trim();
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+  if(!s||!Array.isArray(s.tx))s={tx:[],cats:clone(DEF)};
+  if(!s.cats)s.cats=clone(DEF);
+  if(!s.wallets||!s.wallets.length)s.wallets=DEFW();
+  const d=s.wallets.find(w=>w.type==="tk")||s.wallets[0];
+  s.tx.forEach(t=>{if(!t.wallet)t.wallet=d.id});
+  if(!s.last||!s.wallets.some(w=>w.id===s.last))s.last=d.id;
+  return s}
+let S=load(),view="list",mon=today().slice(0,7),repType="chi",wf="";
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+const wl=id=>S.wallets.find(w=>w.id===id);
+const isDebt=w=>!!T[w.type][1];
+function bal(w){let b=(isDebt(w)?-1:1)*(w.init||0);
+  S.tx.forEach(t=>{
+    if(t.loai==="thu"&&t.wallet===w.id)b+=t.so_tien;
+    else if(t.loai==="chi"&&t.wallet===w.id)b-=t.so_tien;
+    else if(t.loai==="chuyen"){if(t.wallet===w.id)b-=t.so_tien;if(t.den===w.id)b+=t.so_tien}
+    else if(t.loai==="dc"&&t.wallet===w.id)b+=t.so_tien});
+  return b}
 function emoji(loai,n){const c=(S.cats[loai]||[]).find(x=>x[0]===n);return c?c[1]:"📁"}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)}
 function monthLabel(m){const[y,mm]=m.split("-");return"Tháng "+Number(mm)+" / "+y}
 function shift(d){const[y,m]=mon.split("-").map(Number);const t=new Date(y,m-1+d,1);mon=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");render()}
-function inMonth(){return S.tx.filter(t=>t.ngay.startsWith(mon))}
+function inMonth(){return S.tx.filter(t=>t.ngay.startsWith(mon)&&(!wf||t.wallet===wf||t.den===wf))}
+function wopts(sel){return S.wallets.map(w=>`<option value="${w.id}" ${w.id===sel?"selected":""}>${w.icon} ${esc(w.name)}</option>`).join("")}
+function wfBar(){return`<div class="wf"><select id="wf"><option value="">👛 Tất cả các ví</option>${S.wallets.map(w=>`<option value="${w.id}" ${w.id===wf?"selected":""}>${w.icon} ${esc(w.name)}</option>`).join("")}</select></div>`}
 function render(){
   $("mlabel").textContent=monthLabel(mon);
-  $("tList").classList.toggle("on",view==="list");$("tRep").classList.toggle("on",view==="rep");
-  $("main").innerHTML=view==="list"?renderList():renderRep();
+  $("monthbar").style.display=view==="wal"?"none":"flex";
+  [["List","list"],["Wal","wal"],["Rep","rep"]].forEach(([id,v])=>$("t"+id).classList.toggle("on",view===v));
+  $("main").innerHTML=view==="list"?renderList():view==="wal"?renderWallets():renderRep();
   $("main").scrollTop=0;
 }
 function renderList(){
-  const L=inMonth();
-  const thu=L.filter(t=>t.loai==="thu").reduce((a,t)=>a+t.so_tien,0),chi=L.filter(t=>t.loai==="chi").reduce((a,t)=>a+t.so_tien,0);
-  let h=`<div class="card sum"><div><small>Tiền thu</small><b class="in">${fmt(thu)}</b></div><div><small>Tiền chi</small><b class="out">${fmt(chi)}</b></div><div class="full"><small>Chênh lệch</small><b class="${thu-chi>=0?"in":"out"}">${thu-chi>0?"+":""}${fmt(thu-chi)} đ</b></div></div>`;
+  const L=inMonth(),io=L.filter(t=>t.loai==="thu"||t.loai==="chi");
+  const thu=io.filter(t=>t.loai==="thu").reduce((a,t)=>a+t.so_tien,0),chi=io.filter(t=>t.loai==="chi").reduce((a,t)=>a+t.so_tien,0);
+  let h=wfBar()+`<div class="card sum"><div><small>Tiền thu</small><b class="in">${fmt(thu)}</b></div><div><small>Tiền chi</small><b class="out">${fmt(chi)}</b></div><div class="full"><small>Chênh lệch</small><b class="${thu-chi>=0?"in":"out"}">${thu-chi>0?"+":""}${fmt(thu-chi)} đ</b></div></div>`;
   if(!L.length)return h+`<div class="empty">Chưa có giao dịch tháng này.<br>Bấm nút ＋ để thêm.</div>`;
   const days={};L.forEach(t=>(days[t.ngay]=days[t.ngay]||[]).push(t));
   const W=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
   Object.keys(days).sort().reverse().forEach(d=>{
     const items=days[d].sort((a,b)=>b.id-a.id),dt=new Date(d+"T00:00:00");
-    const tot=items.reduce((a,t)=>a+(t.loai==="thu"?t.so_tien:-t.so_tien),0);
-    h+=`<div class="card day"><div class="dh"><div class="n">${dt.getDate()}</div><div class="w"><b>${W[dt.getDay()]}</b>tháng ${dt.getMonth()+1} ${dt.getFullYear()}</div><div class="t ${tot>=0?"in":"out"}">${tot>0?"+":""}${fmt(tot)}</div></div>`;
-    items.forEach(t=>{h+=`<div class="row" data-id="${t.id}"><div class="em">${emoji(t.loai,t.nhom)}</div><div class="m"><b>${esc(t.nhom)}</b><span>${esc(t.noi_dung)}</span></div><div class="a ${t.loai==="thu"?"in":"out"}">${t.loai==="thu"?"+":"-"}${fmt(t.so_tien)}</div></div>`});
+    const m=items.filter(t=>t.loai==="thu"||t.loai==="chi");
+    const tot=m.reduce((a,t)=>a+(t.loai==="thu"?t.so_tien:-t.so_tien),0);
+    h+=`<div class="card day"><div class="dh"><div class="n">${dt.getDate()}</div><div class="w"><b>${W[dt.getDay()]}</b>tháng ${dt.getMonth()+1} ${dt.getFullYear()}</div>${m.length?`<div class="t ${tot>=0?"in":"out"}">${tot>0?"+":""}${fmt(tot)}</div>`:""}</div>`;
+    items.forEach(t=>{
+      const w=wl(t.wallet),wn=w?w.icon+" "+esc(w.name):"?";
+      if(t.loai==="chuyen"){const to=wl(t.den),sign=wf?(t.den===wf?"+":"-"):"";
+        h+=`<div class="row" data-id="${t.id}"><div class="em" style="background:#eaf1fe">🔁</div><div class="m"><b>Chuyển tiền</b><span>${wn} → ${to?to.icon+" "+esc(to.name):"?"}${t.noi_dung?" · "+esc(t.noi_dung):""}</span></div><div class="a" style="color:#4c8df6">${sign}${fmt(t.so_tien)}</div></div>`}
+      else if(t.loai==="dc"){
+        h+=`<div class="row" data-id="${t.id}"><div class="em" style="background:#f1f1f1">⚖️</div><div class="m"><b>Điều chỉnh số dư</b><span>${wn}</span></div><div class="a mu">${t.so_tien>0?"+":""}${fmt(t.so_tien)}</div></div>`}
+      else h+=`<div class="row" data-id="${t.id}"><div class="em">${emoji(t.loai,t.nhom)}</div><div class="m"><b>${esc(t.nhom)}</b><span>${wn}${t.noi_dung?" · "+esc(t.noi_dung):""}</span></div><div class="a ${t.loai==="thu"?"in":"out"}">${t.loai==="thu"?"+":"-"}${fmt(t.so_tien)}</div></div>`;
+    });
     h+="</div>";
   });
   return h;
 }
+function renderWallets(){
+  let as=0,de=0;S.wallets.forEach(w=>{const b=bal(w);b>=0?as+=b:de+=b});
+  let h=`<div class="card sum"><div><small>Tổng tài sản</small><b class="in">${fmt(as)}</b></div><div><small>Tổng nợ</small><b class="out">${fmt(-de)}</b></div><div class="full"><small>Tài sản ròng</small><b class="${as+de>=0?"in":"out"}">${fmt(as+de)} đ</b></div></div>`;
+  ORDER.forEach(tp=>{
+    const ws=S.wallets.filter(w=>w.type===tp);if(!ws.length)return;
+    const sub=ws.reduce((a,w)=>a+bal(w),0),debt=!!T[tp][1];
+    h+=`<div class="card day"><div class="dh"><div class="w"><b>${T[tp][0]}</b></div><div class="t ${debt?"out":"in"}">${fmt(debt?-sub:sub)}</div></div>`;
+    ws.forEach(w=>{const b=bal(w),d=isDebt(w);
+      h+=`<div class="row" data-w="${w.id}"><div class="em">${w.icon}</div><div class="m"><b>${esc(w.name)}</b><span>${d?"Dư nợ":"Số dư"}</span></div><div class="a ${d?(b<0?"out":""):(b<0?"out":"")}">${fmt(d?-b:b)}</div></div>`});
+    h+="</div>";
+  });
+  return h+`<button class="addw" id="addW">＋ Thêm ví</button>`;
+}
 function renderRep(){
   const L=inMonth().filter(t=>t.loai===repType),tot=L.reduce((a,t)=>a+t.so_tien,0);
-  let h=`<div class="seg"><button data-r="chi" class="${repType==="chi"?"on":""}">Chi tiêu</button><button data-r="thu" class="${repType==="thu"?"on":""}">Thu nhập</button></div>`;
+  let h=wfBar()+`<div class="seg"><button data-r="chi" class="${repType==="chi"?"on":""}">Chi tiêu</button><button data-r="thu" class="${repType==="thu"?"on":""}">Thu nhập</button></div>`;
   const by={};L.forEach(t=>by[t.nhom]=(by[t.nhom]||0)+t.so_tien);
   const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   if(!arr.length)h+=`<div class="card empty">Không có dữ liệu tháng này.</div>`;
@@ -150,83 +203,161 @@ function renderRep(){
     h+="</div>";
   }
   const ms=[];const[y,m]=mon.split("-").map(Number);
-  for(let i=5;i>=0;i--){const t=new Date(y,m-1-i,1),k=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");ms.push([k,S.tx.filter(x=>x.loai===repType&&x.ngay.startsWith(k)).reduce((a,x)=>a+x.so_tien,0),t.getMonth()+1])}
+  for(let i=5;i>=0;i--){const t=new Date(y,m-1-i,1),k=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");ms.push([k,S.tx.filter(x=>x.loai===repType&&x.ngay.startsWith(k)&&(!wf||x.wallet===wf)).reduce((a,x)=>a+x.so_tien,0),t.getMonth()+1])}
   const mx=Math.max(...ms.map(x=>x[1]),1);
   h+=`<div class="card"><b style="font-size:14px">6 tháng gần nhất</b><div class="bars">${ms.map(x=>`<div class="${x[0]===mon?"cur":""}"><i style="height:${x[1]/mx*80}%"></i>T${x[2]}</div>`).join("")}</div></div>`;
   return h;
 }
-/* ---- thêm / sửa ---- */
-function openForm(tx){
-  const e=tx||{loai:"chi",nhom:"",so_tien:"",noi_dung:"",ngay:new Date().toISOString().slice(0,10)};
-  let loai=e.loai,nhom=e.nhom;
-  const p=$("panel");
+/* ---- thêm / sửa giao dịch ---- */
+function openForm(tx,pre){
+  const e=tx?{...tx}:Object.assign({loai:"chi",nhom:"",so_tien:"",noi_dung:"",ngay:today(),wallet:S.last,den:""},pre||{});
+  let loai=e.loai;const p=$("panel");
+  const grab=()=>{const a=$("fa");if(!a)return;e.so_tien=+a.value.replace(/\D/g,"")||"";e.noi_dung=$("fn").value;e.ngay=$("fd").value||e.ngay;e.wallet=$("fw").value;if($("ft"))e.den=$("ft").value};
   function draw(){
-    const cats=S.cats[loai];
+    const tr=loai==="chuyen",cats=S.cats[loai]||[];
+    if(tr&&(!e.den||e.den===e.wallet))e.den=(S.wallets.find(w=>w.id!==e.wallet)||{}).id||"";
     p.innerHTML=`<h2>${tx?"Sửa giao dịch":"Thêm giao dịch"}</h2>
-    <div class="seg"><button data-l="chi" class="${loai==="chi"?"on":""}">Chi tiêu</button><button data-l="thu" class="${loai==="thu"?"on":""}">Thu nhập</button></div>
-    <input class="amt ${loai==="chi"?"o":""}" id="fa" inputmode="numeric" placeholder="0" value="${e.so_tien?fmt(e.so_tien):""}">
+    <div class="seg"><button data-l="chi" class="${loai==="chi"?"on":""}">Chi tiêu</button><button data-l="thu" class="${loai==="thu"?"on":""}">Thu nhập</button><button data-l="chuyen" class="${tr?"on":""}">Chuyển / Trả nợ</button></div>
+    <input class="amt ${loai==="chi"?"o":tr?"n":""}" id="fa" inputmode="numeric" placeholder="0" value="${e.so_tien?fmt(e.so_tien):""}">
+    <div class="fld"><div class="fl"><small>${tr?"Từ ví":"Ví"}</small><select id="fw">${wopts(e.wallet)}</select></div>${tr?`<div class="fl"><small>Đến ví</small><select id="ft">${wopts(e.den)}</select></div>`:""}</div>
     <div class="fld"><input id="fn" placeholder="Ghi chú" value="${esc(e.noi_dung)}"><input id="fd" type="date" value="${e.ngay}" style="flex:0 0 150px"></div>
-    <div class="cats">${cats.map(c=>`<button data-c="${esc(c[0])}" class="${nhom===c[0]?"on":""}"><span>${c[1]}</span>${esc(c[0])}</button>`).join("")}<button data-new="1"><span>➕</span>Nhóm mới</button></div>
+    ${tr?"":`<div class="cats">${cats.map(c=>`<button data-c="${esc(c[0])}" class="${e.nhom===c[0]?"on":""}"><span>${c[1]}</span>${esc(c[0])}</button>`).join("")}<button data-new="1"><span>➕</span>Nhóm mới</button></div>`}
     <div class="btns">${tx?`<button class="dan" id="fx">Xóa</button>`:""}<button class="sec" id="fc">Hủy</button><button class="pri" id="fs">Lưu</button></div>`;
     const a=$("fa");a.oninput=()=>{const d=a.value.replace(/\D/g,"");a.value=d?fmt(+d):""};
-    p.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{e.so_tien=+$("fa").value.replace(/\D/g,"")||"";e.noi_dung=$("fn").value;e.ngay=$("fd").value;loai=b.dataset.l;nhom="";draw()});
-    p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{nhom=b.dataset.c;p.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x===b))});
-    p.querySelector("[data-new]").onclick=()=>{
+    p.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{grab();loai=b.dataset.l;e.nhom="";draw()});
+    p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{e.nhom=b.dataset.c;p.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x===b))});
+    const nb=p.querySelector("[data-new]");
+    if(nb)nb.onclick=()=>{
       const n=(prompt("Tên nhóm mới:")||"").trim();if(!n)return;
       const em=(prompt("Biểu tượng (emoji):","📁")||"📁").trim()||"📁";
       if(!S.cats[loai].some(c=>c[0]===n))S.cats[loai].push([n,em]);
-      e.so_tien=+$("fa").value.replace(/\D/g,"")||"";e.noi_dung=$("fn").value;e.ngay=$("fd").value;nhom=n;save();draw()};
+      grab();e.nhom=n;save();draw()};
     $("fc").onclick=close;
     if(tx)$("fx").onclick=()=>{if(confirm("Xóa giao dịch này?")){S.tx=S.tx.filter(t=>t.id!==tx.id);save();close();render();toast("Đã xóa")}};
     $("fs").onclick=()=>{
-      const v=+$("fa").value.replace(/\D/g,"");
-      if(!v)return toast("Nhập số tiền");if(!nhom)return toast("Chọn nhóm");
-      const o={id:tx?tx.id:Date.now(),ngay:$("fd").value||e.ngay,so_tien:v,loai,nhom,noi_dung:$("fn").value.trim()};
-      if(tx)Object.assign(tx,o);else S.tx.push(o);
-      save();mon=o.ngay.slice(0,7);close();render();toast("Đã lưu")};
+      grab();const v=+e.so_tien;
+      if(!v)return toast("Nhập số tiền");
+      if(tr){if(!e.den||e.den===e.wallet)return toast("Chọn hai ví khác nhau")}
+      else if(!e.nhom)return toast("Chọn nhóm");
+      const o={id:tx?tx.id:Date.now(),ngay:e.ngay,so_tien:v,loai,nhom:tr?"":e.nhom,noi_dung:(e.noi_dung||"").trim(),wallet:e.wallet};
+      if(tr)o.den=e.den;
+      if(tx){delete tx.den;Object.assign(tx,o)}else S.tx.push(o);
+      S.last=e.wallet;save();mon=o.ngay.slice(0,7);close();render();toast("Đã lưu")};
   }
   draw();$("sheet").classList.add("show");
   if(!tx)setTimeout(()=>$("fa").focus(),50);
 }
 function close(){$("sheet").classList.remove("show")}
+/* ---- ví ---- */
+function openWallet(id){
+  const w=wl(id),b=bal(w),d=isDebt(w);
+  $("panel").innerHTML=`<h2>${w.icon} ${esc(w.name)}</h2>
+  <div style="text-align:center;margin:-4px 0 12px"><small class="mu">${d?"Dư nợ":w.type==="ts"?"Giá trị":"Số dư"}</small><div style="font-size:26px;font-weight:700" class="${(d?-b:b)>=0?"in":"out"}">${fmt(d?-b:b)} đ</div></div>
+  <button class="mi" id="w1">📒 Xem giao dịch của ví này</button>
+  <button class="mi" id="w2">${d?"💸 Trả nợ / chuyển tiền vào ví này":"⬇️ Chuyển tiền vào ví này"}</button>
+  <button class="mi" id="w3">${d?"➡️ Chuyển tiền từ ví này":"⬆️ Chuyển tiền từ ví này"}</button>
+  <button class="mi" id="w4">⚖️ ${w.type==="ts"?"Cập nhật giá trị":"Điều chỉnh số dư"}</button>
+  <button class="mi" id="w5">✏️ Sửa ví</button>
+  <button class="mi" id="w6" style="border:0">Đóng</button>`;
+  $("w1").onclick=()=>{wf=id;view="list";close();render()};
+  $("w2").onclick=()=>openForm(null,{loai:"chuyen",den:id,wallet:S.wallets.find(x=>x.id!==id&&!isDebt(x)&&x.type==="tk")?.id||S.last});
+  $("w3").onclick=()=>openForm(null,{loai:"chuyen",wallet:id});
+  $("w4").onclick=()=>openAdjust(w);
+  $("w5").onclick=()=>openWalletForm(w);
+  $("w6").onclick=close;$("sheet").classList.add("show");
+}
+function openAdjust(w){
+  const d=isDebt(w),lb=d?"Dư nợ hiện tại":w.type==="ts"?"Giá trị hiện tại":"Số dư thực tế";
+  $("panel").innerHTML=`<h2>${w.icon} ${esc(w.name)}</h2><div class="fl"><small>${lb}</small></div>
+  <input class="amt" id="aa" inputmode="numeric" placeholder="0" value="${fmt(d?-bal(w):bal(w))}">
+  <div class="mu" style="font-size:12px;margin:8px 0 14px">App sẽ tạo một khoản điều chỉnh để số dư khớp, không tính vào thu chi.</div>
+  <div class="btns"><button class="sec" id="ac">Hủy</button><button class="pri" id="as">Lưu</button></div>`;
+  const a=$("aa");a.oninput=()=>{const x=a.value.replace(/\D/g,"");a.value=x?fmt(+x):""};
+  $("ac").onclick=()=>openWallet(w.id);
+  $("as").onclick=()=>{
+    const v=+a.value.replace(/\D/g,"")||0,target=d?-v:v,diff=target-bal(w);
+    if(diff!==0){S.tx.push({id:Date.now(),ngay:today(),so_tien:diff,loai:"dc",nhom:"",noi_dung:"Điều chỉnh số dư",wallet:w.id});save()}
+    close();render();toast(diff?"Đã điều chỉnh":"Không có thay đổi")};
+  $("sheet").classList.add("show");setTimeout(()=>a.select(),50);
+}
+function openWalletForm(w){
+  const e=w?{...w}:{name:"",icon:TICON.tk,type:"tk",init:0};
+  $("panel").innerHTML=`<h2>${w?"Sửa ví":"Thêm ví"}</h2>
+  <div class="fld"><input id="wi" value="${esc(e.icon)}" maxlength="4" style="flex:0 0 64px;text-align:center;font-size:22px"><input id="wn" placeholder="Tên ví" value="${esc(e.name)}"></div>
+  <div class="fl"><small>Loại ví</small><select id="wt">${ORDER.map(k=>`<option value="${k}" ${k===e.type?"selected":""}>${T[k][0]}</option>`).join("")}</select></div>
+  <div class="fl" style="margin-top:12px"><small id="wl">Số dư ban đầu</small></div>
+  <input class="amt" id="wb" inputmode="numeric" placeholder="0" value="${e.init?fmt(e.init):""}">
+  <div class="btns" style="margin-top:14px">${w?`<button class="dan" id="wx">Xóa</button>`:""}<button class="sec" id="wc">Hủy</button><button class="pri" id="ws">Lưu</button></div>`;
+  const b=$("wb");b.oninput=()=>{const x=b.value.replace(/\D/g,"");b.value=x?fmt(+x):""};
+  const lab=()=>{const t=$("wt").value;$("wl").textContent=T[t][1]?"Dư nợ ban đầu":t==="ts"?"Giá trị ban đầu":"Số dư ban đầu"};
+  $("wt").onchange=()=>{lab();if(!w&&Object.values(TICON).includes($("wi").value))$("wi").value=TICON[$("wt").value]};lab();
+  $("wc").onclick=()=>w?openWallet(w.id):close();
+  if(w)$("wx").onclick=()=>{
+    if(S.tx.some(t=>t.wallet===w.id||t.den===w.id))return toast("Ví đang có giao dịch, không xóa được");
+    if(confirm("Xóa ví "+w.name+"?")){S.wallets=S.wallets.filter(x=>x.id!==w.id);if(wf===w.id)wf="";if(S.last===w.id)S.last=S.wallets[0]?.id||"";save();close();render()}};
+  $("ws").onclick=()=>{
+    const name=$("wn").value.trim();if(!name)return toast("Nhập tên ví");
+    const o={name,icon:$("wi").value.trim()||TICON[$("wt").value],type:$("wt").value,init:+b.value.replace(/\D/g,"")||0};
+    if(w)Object.assign(w,o);else S.wallets.push({id:"w_"+Date.now(),alias:[],...o});
+    save();close();render();toast("Đã lưu ví")};
+  $("sheet").classList.add("show");
+}
 /* ---- menu / nhập xuất ---- */
 function openMenu(){
   $("panel").innerHTML=`<h2>Tùy chọn</h2>
-  <button class="mi" id="m1">📥 Nhập dữ liệu từ PC (file JSON)</button>
+  <button class="mi" id="m1">📥 Nhập dữ liệu từ PC / khôi phục sao lưu</button>
   <button class="mi" id="m2">📤 Sao lưu ra file</button>
   <button class="mi" id="m3" style="color:var(--r)">🗑️ Xóa toàn bộ dữ liệu</button>
   <button class="mi" id="m4" style="border:0">Đóng</button>`;
   $("m1").onclick=()=>{close();$("file").click()};
   $("m2").onclick=()=>{
     const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
-    a.href=URL.createObjectURL(b);a.download="vichanh-"+new Date().toISOString().slice(0,10)+".json";a.click();close()};
-  $("m3").onclick=()=>{if(confirm("Xóa TOÀN BỘ giao dịch trên máy này?")){S={tx:[],cats:JSON.parse(JSON.stringify(DEF))};save();close();render()}};
+    a.href=URL.createObjectURL(b);a.download="vichanh-"+today()+".json";a.click();close()};
+  $("m3").onclick=()=>{if(confirm("Xóa TOÀN BỘ giao dịch và ví trên máy này?")){S={tx:[],cats:clone(DEF),wallets:DEFW(),last:"w_cash"};save();wf="";close();render()}};
   $("m4").onclick=close;$("sheet").classList.add("show");
 }
 function findCat(loai,name){
   const c=S.cats[loai].find(x=>norm(x[0])===norm(name));if(c)return c[0];
   const n=name&&norm(name)!=="chua phan loai"?name:"Khác";
-  if(!S.cats[loai].some(x=>x[0]===n))S.cats[loai].push([n,"📁"]);return n}
+  if(!S.cats[loai].some(x=>norm(x[0])===norm(n)))S.cats[loai].push([n,"📁"]);return n}
+function findWallet(name){
+  const n=norm(name);if(!n)return S.last;
+  let w=S.wallets.find(x=>norm(x.name)===n||(x.alias||[]).includes(n));if(w)return w.id;
+  w={id:"w_"+Date.now()+Math.random().toString(36).slice(2,5),name,icon:"🏦",type:"tk",init:0,alias:[n]};
+  S.wallets.push(w);return w.id}
 function importData(j){
-  let rows=Array.isArray(j)?j:j.tx;if(!Array.isArray(rows))throw 0;
-  const have=new Set(S.tx.map(t=>[t.ngay,t.so_tien,t.loai,norm(t.noi_dung)].join("|")));let add=0;
+  const rows=Array.isArray(j)?j:j.tx;if(!Array.isArray(rows))throw 0;
+  const have=new Set(S.tx.filter(t=>t.loai==="thu"||t.loai==="chi").map(t=>[t.ngay,t.so_tien,t.loai,norm(t.noi_dung)].join("|")));let add=0;
   rows.forEach((r,i)=>{
     const loai=r.loai==="thu"?"thu":"chi",ngay=String(r.ngay||"").slice(0,10),so=Math.round(+r.so_tien);
     if(!/^\d{4}-\d\d-\d\d$/.test(ngay)||!so)return;
     const nd=r.noi_dung||"",key=[ngay,so,loai,norm(nd)].join("|");
-    if(have.has(key)&&!r.__force)return;have.add(key);
-    S.tx.push({id:Date.now()+i,ngay,so_tien:so,loai,nhom:findCat(loai,r.nhom),noi_dung:nd});add++});
+    if(have.has(key))return;have.add(key);
+    S.tx.push({id:Date.now()+i,ngay,so_tien:so,loai,nhom:findCat(loai,r.nhom),noi_dung:nd,wallet:findWallet(r.nguon)});add++});
   save();return add}
 $("file").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{const n=importData(JSON.parse(await f.text()));render();toast("Đã nhập "+n+" giao dịch")}catch(x){toast("File không hợp lệ")}};
+  try{
+    const j=JSON.parse(await f.text());
+    if(!Array.isArray(j)&&Array.isArray(j.wallets)&&Array.isArray(j.tx)){
+      if(!confirm("Đây là file sao lưu. Khôi phục sẽ THAY TOÀN BỘ dữ liệu hiện tại. Tiếp tục?"))return;
+      S=j;localStorage.setItem(K,JSON.stringify(j));S=load();save();render();toast("Đã khôi phục");return}
+    const n=importData(j);render();toast("Đã nhập "+n+" giao dịch")
+  }catch(x){toast("File không hợp lệ")}};
 /* ---- sự kiện ---- */
 $("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);
-$("tList").onclick=()=>{view="list";render()};$("tRep").onclick=()=>{view="rep";render()};
-$("addBtn").onclick=()=>openForm();$("menuBtn").onclick=openMenu;
+$("tList").onclick=()=>{view="list";render()};$("tWal").onclick=()=>{view="wal";render()};$("tRep").onclick=()=>{view="rep";render()};
+$("addBtn").onclick=()=>openForm(null,wf&&view!=="wal"?{wallet:wf}:null);$("menuBtn").onclick=openMenu;
 $("sheet").onclick=e=>{if(e.target.id==="sheet")close()};
+$("main").onchange=e=>{if(e.target.id==="wf"){wf=e.target.value;render()}};
 $("main").onclick=e=>{
-  const r=e.target.closest(".row");if(r){const t=S.tx.find(x=>x.id==r.dataset.id);if(t)openForm(t);return}
+  const r=e.target.closest(".row");
+  if(r&&r.dataset.w){openWallet(r.dataset.w);return}
+  if(r){const t=S.tx.find(x=>x.id==r.dataset.id);
+    if(!t)return;
+    if(t.loai==="dc"){if(confirm("Xóa khoản điều chỉnh số dư này?")){S.tx=S.tx.filter(x=>x.id!==t.id);save();render()}return}
+    openForm(t);return}
+  if(e.target.id==="addW"){openWalletForm(null);return}
   const b=e.target.closest("[data-r]");if(b){repType=b.dataset.r;render()}};
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
