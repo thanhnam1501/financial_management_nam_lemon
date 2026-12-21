@@ -89,7 +89,7 @@ nav .plus i{width:54px;height:54px;border-radius:50%;background:var(--g);color:#
 <body>
 <div id="app">
   <header>
-    <div class="top"><button class="ib" style="visibility:hidden">·</button><h1>Ví Chanh</h1><button class="ib" id="menuBtn">⋯</button></div>
+    <div class="top"><button class="ib" style="visibility:hidden">·</button><h1 id="ttl">Ví Chanh</h1><button class="ib" id="menuBtn">⋯</button></div>
     <div class="month" id="monthbar"><button id="prev">‹</button><b id="mlabel"></b><button id="next">›</button></div>
   </header>
   <main id="main"></main>
@@ -113,7 +113,15 @@ const ORDER=["tk","the","ts","cho","vay"];
 const TICON={tk:"🏦",the:"💳",ts:"🏠",cho:"🤝",vay:"🧾"};
 const DEFW=()=>[["w_cash","Tiền mặt","💵","tk"],["w_vpb","VPBank","🏦","tk"],["w_bidv","BIDV","🏦","tk"],["w_tpb","TPBank","🏦","tk"],["w_hsbc","Thẻ HSBC","💳","the"],["w_vpbc","Thẻ VPBank","💳","the"],["w_bds","Bất động sản","🏠","ts"],["w_gold","Vàng","🥇","ts"],["w_cho","Cho vay","🤝","cho"],["w_vay","Khoản vay","🧾","vay"]].map(a=>({id:a[0],name:a[1],icon:a[2],type:a[3],init:0,alias:[]}));
 const COL=["#2bb673","#4c8df6","#f5a524","#e5484d","#9b6bf2","#17b6c4","#ef6fa5","#8a9a5b","#f07f3c","#6b7b8c"];
-const K="vichanh.v1";
+/* ---- hồ sơ người dùng: mỗi người một khóa localStorage riêng ---- */
+const PK="vichanh.profiles",CK="vichanh.cur",MAXP=4;
+function loadProfiles(){let p=null;try{p=JSON.parse(localStorage.getItem(PK))}catch(e){}
+  if(!Array.isArray(p)||!p.length){p=[{id:"p1",name:"Tôi",icon:"🍋"}];localStorage.setItem(PK,JSON.stringify(p))}return p}
+let PROF=loadProfiles();
+let curId=localStorage.getItem(CK);if(!PROF.some(x=>x.id===curId))curId=PROF[0].id;
+const keyOf=id=>id==="p1"?"vichanh.v1":"vichanh.v1."+id;
+const K=keyOf(curId);
+const needPick=PROF.length>1&&!sessionStorage.getItem("vichanh.ok");
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const fmt=n=>Math.round(n).toLocaleString("vi-VN");
@@ -302,19 +310,52 @@ function openWalletForm(w){
     save();close();render();toast("Đã lưu ví")};
   $("sheet").classList.add("show");
 }
+
+/* ---- quản lý hồ sơ ---- */
+function curP(){return PROF.find(x=>x.id===curId)}
+function saveProf(){localStorage.setItem(PK,JSON.stringify(PROF))}
+function pick(id){localStorage.setItem(CK,id);sessionStorage.setItem("vichanh.ok","1");location.reload()}
+function openProfiles(first){
+  const rows=PROF.map(x=>`<div style="display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--ln)"><button class="mi" style="flex:1;border:0;font-weight:${x.id===curId?700:400}" data-pk="${x.id}">${x.icon} ${esc(x.name)}${x.id===curId?" ✓":""}</button>${first?"":`<button class="ib" style="background:#eef1f0;color:#333" data-pe="${x.id}">✎</button>`}</div>`).join("");
+  $("panel").innerHTML=`<h2>${first?"Ai đang dùng?":"Người dùng"}</h2>${rows}
+  ${PROF.length<MAXP?'<button class="mi" id="pa" style="color:var(--g)">＋ Thêm người dùng</button>':""}
+  ${first?"":'<button class="mi" id="pc" style="border:0">Đóng</button>'}`;
+  $("panel").querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>pick(b.dataset.pk));
+  $("panel").querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>editProfile(b.dataset.pe));
+  if($("pa"))$("pa").onclick=()=>editProfile(null,first);
+  if($("pc"))$("pc").onclick=close;
+  $("sheet").classList.add("show");
+}
+function editProfile(id,first){
+  const x=id?PROF.find(p=>p.id===id):null;
+  $("panel").innerHTML=`<h2>${x?"Sửa người dùng":"Thêm người dùng"}</h2>
+  <div class="fld"><input id="pn" placeholder="Tên" value="${x?esc(x.name):""}" maxlength="20"><input id="pi" placeholder="Icon" value="${x?esc(x.icon):"🙂"}" style="max-width:70px;text-align:center"></div>
+  <div class="btns"><button class="sec" id="px">Hủy</button><button class="pri" id="ps">Lưu</button></div>
+  ${x&&PROF.length>1?'<div class="btns"><button class="dan" id="pd">Xóa người dùng này và dữ liệu</button></div>':""}`;
+  $("px").onclick=()=>openProfiles(first);
+  $("ps").onclick=()=>{const n=$("pn").value.trim();if(!n)return toast("Nhập tên");const ic=$("pi").value.trim()||"🙂";
+    if(x){x.name=n;x.icon=ic;saveProf();location.reload()}
+    else{const np={id:"p"+Date.now().toString(36),name:n,icon:ic};PROF.push(np);saveProf();pick(np.id)}};
+  if($("pd"))$("pd").onclick=()=>{if(!confirm("Xóa "+x.name+" và TOÀN BỘ dữ liệu của người này?"))return;
+    localStorage.removeItem(keyOf(x.id));PROF=PROF.filter(p=>p.id!==x.id);saveProf();
+    if(x.id===curId){localStorage.setItem(CK,PROF[0].id)}sessionStorage.removeItem("vichanh.ok");location.reload()};
+  $("sheet").classList.add("show");
+}
 /* ---- menu / nhập xuất ---- */
 function openMenu(){
   $("panel").innerHTML=`<h2>Tùy chọn</h2>
+  <button class="mi" id="mu">👤 Người dùng: ${esc(curP().icon+" "+curP().name)} (đổi / thêm / sửa)</button>
   <button class="mi" id="m1">📥 Nhập dữ liệu từ PC / khôi phục sao lưu</button>
   <button class="mi" id="m2">📤 Sao lưu ra file</button>
   <button class="mi" id="m5">🧪 Xóa các giao dịch thử (ghi chú bắt đầu bằng [test])</button>
   <button class="mi" id="m3" style="color:var(--r)">🗑️ Xóa toàn bộ dữ liệu</button>
   <button class="mi" id="m4" style="border:0">Đóng</button>`;
+  $("mu").onclick=()=>openProfiles();
   $("m1").onclick=()=>{close();$("file").click()};
   $("m2").onclick=()=>{
     const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
     a.href=URL.createObjectURL(b);a.download="vichanh-"+today()+".json";a.click();close()};
-  $("m3").onclick=()=>{if(confirm("Xóa TOÀN BỘ giao dịch và ví trên máy này?")){S={tx:[],cats:clone(DEF),wallets:DEFW(),last:"w_cash"};save();wf="";close();render()}};
+  $("m3").onclick=()=>{if(confirm("Xóa TOÀN BỘ giao dịch và ví của "+curP().name+" trên máy này?")){S={tx:[],cats:clone(DEF),wallets:DEFW(),last:"w_cash"};save();wf="";close();render()}};
   $("m5").onclick=()=>{
     const n=S.tx.filter(t=>/^\[test\]/i.test(t.noi_dung||"")).length;
     if(!n){close();return toast("Không có giao dịch thử")}
@@ -364,7 +405,9 @@ $("main").onclick=e=>{
     openForm(t);return}
   if(e.target.id==="addW"){openWalletForm(null);return}
   const b=e.target.closest("[data-r]");if(b){repType=b.dataset.r;render()}};
+$("ttl").textContent=PROF.length>1?"Ví Chanh · "+curP().name:"Ví Chanh";
 render();
+if(needPick){$("sheet").onclick=null;openProfiles(true)}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
